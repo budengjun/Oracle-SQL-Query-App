@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This meta tag ensures that the website renders correctly across different device sizes, enhancing mobile responsiveness. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
+    <link rel="stylesheet" href="styles.css">  
+
+    <title>Database Application</title>
+</head>
+<body>
+    <!-- ===================================================================================== -->
+    <!-- Display the current status of the database connection. 
+         !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
+         -->
+    <h1>Database Connection Status: 
+        <!-- An in-line placeholder to display connection status. -->
+        <span id="dbStatus"> </span>
+        <!-- A loading GIF, will be hided once get the status. -->
+        <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
+    </h1>
+
+
+<br><hr><br> <!-- ==insert player ==== -->
+<h2>Show Player</h2>
+<table id="playerTable" border="1">
+    <thead>
+        <tr>
+            <th>PID</th>
+            <th>Name</th>
+            <th>Player_Level</th>
+            <th>EXP</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<button id="loadPlayer"> Load Player </button>
+<div id="playerResultMsg"></div>
+
+<br><hr><br>
+<br><hr><br> <!-- ==show player ==== -->
+<h2>Insert Player</h2>
+<form id="insertPlayer">
+    PID: <input type="number" id="playerPid" placeholder="Enter Player ID" required> <br><br>
+    Name: <input type="text" id="playerName" placeholder="Enter Player Name" required> <br><br>
+    Player_Level: <input type="number" id="playerLevel" placeholder="Enter Player_Level" required> <br><br>
+    EXP: <input type="number" id="playerExp" placeholder="Enter EXP" required> <br><br>
+
+    <button type="submit">Insert Player</button>
+</form>
+<div id="insertPlayerResultMsg"></div>
+
+<br><hr><br>
+<br><hr><br> <!-- ==insert boss ennemy ==== -->
+<h2>Show Boss Enemy</h2>
+<table id="bossEnemyTable" border="1">
+    <thead>
+        <tr>
+            <th>EID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Enemy_Level</th>
+            <th>Stage</th>
+            <th>Skill</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<button id="loadBossEnemy"> Load Boss Enemy </button>
+<div id="bossEnemyResultMsg"></div>
+
+<br><hr><br>
+<br><hr><br> <!-- ==insert boss ==== -->
+<h2>Insert Boss Enemy</h2>
+<form id="insertBossEnemy">
+    EID: <input type="number" id="bossEid" placeholder="Enter Enemy ID" required> <br><br>
+    Name: <input type="text" id="bossName" placeholder="Enter Enemy Name" required> <br><br>
+    Location: <input type="text" id="bossLocation" placeholder="Enter Location" required> <br><br>
+    Enemy_Level: <input type="number" id="bossLevel" placeholder="Enter Enemy_Level" required> <br><br>
+    Stage: <input type="number" id="bossStage" placeholder="Enter Stage" required> <br><br>
+    Skill: <input type="text" id="bossSkill" placeholder="Enter Skill" required> <br><br>
+    Difficulty: <input type="text" id="bossDifficulty" placeholder="Enter Difficulty" required> <br><br>
+
+    <button type="submit">Insert Boss Enemy</button>
+</form>
+<div id="insertBossEnemyResultMsg"></div>
+
+<br><hr><br>
+<br><hr><br> <!-- ==insert non-boss ==== -->
+<h2>Show Non-Boss Enemy</h2>
+<table id="nonBossEnemyTable" border="1">
+    <thead>
+        <tr>
+            <th>EID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Enemy_Level</th>
+            <th>Enemy_count</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<button id="loadNonBossEnemy"> Load Non-Boss Enemy </button>
+<div id="nonBossEnemyResultMsg"></div>
+
+<br><hr><br>
+
+<h2>Insert Non-Boss Enemy</h2>
+<form id="insertNonBossEnemy">
+    EID: <input type="number" id="nonBossEid" placeholder="Enter Enemy ID" required> <br><br>
+    Name: <input type="text" id="nonBossName" placeholder="Enter Enemy Name" required> <br><br>
+    Location: <input type="text" id="nonBossLocation" placeholder="Enter Location" required> <br><br>
+    Enemy_Level: <input type="number" id="nonBossLevel" placeholder="Enter Enemy_Level" required> <br><br>
+    Enemy_count: <input type="number" id="nonBossCount" placeholder="Enter enemy_count" required> <br><br>
+
+    <button type="submit">Insert Non-Boss Enemy</button>
+</form>
+<div id="insertNonBossEnemyResultMsg"></div>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== RESET ALL TABLES ===== -->
+<h2>Reset All Project Tables</h2>
+<p>Drop, recreate, and reseed ALL tables from setup.sql</p>
+<button id="resetAllTables"> Reset All Tables </button>
+<div id="resetAllResultMsg"></div>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== UPDATE PLAYER ===== -->
+<h2>Update Player</h2>
+<p>Enter the Player ID and the fields you want to update. Leave fields blank to keep them unchanged.</p>
+<form id="updatePlayer">
+    PID (required): <input type="number" id="updatePlayerPid" placeholder="Enter Player ID" required> <br><br>
+    Name: <input type="text" id="updatePlayerName" placeholder="New Name (optional)" maxlength="20"> <br><br>
+    Player Level: <input type="number" id="updatePlayerLevel" placeholder="New Level (optional)"> <br><br>
+    EXP: <input type="number" id="updatePlayerExp" placeholder="New EXP (optional)"> <br><br>
+    <button type="submit">Update Player</button>
+</form>
+<div id="updatePlayerResultMsg"></div>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== DELETE BOSS ENEMY ===== -->
+<h2>Delete Boss Enemy</h2>
+<p>Enter the Enemy ID of the boss to delete. Cascade will remove both BossEnemy and Enemy records.</p>
+<form id="deleteBossEnemy">
+    EID: <input type="number" id="deleteBossEid" placeholder="Enter Boss EID" required> <br><br>
+    <button type="submit">Delete Boss Enemy</button>
+</form>
+<div id="deleteBossResultMsg"></div>
+
+<br><hr><br>
+
+<!-- ===== DELETE NON-BOSS ENEMY ===== -->
+<h2>Delete Non-Boss Enemy</h2>
+<form id="deleteNonBossEnemy">
+    EID: <input type="number" id="deleteNonBossEid" placeholder="Enter Non-Boss EID" required> <br><br>
+    <button type="submit">Delete Non-Boss Enemy</button>
+</form>
+<div id="deleteNonBossResultMsg"></div>
+
+<br><hr><br>
+
+<!-- ===== DELETE PLAYER ===== -->
+<h2>Delete Player</h2>
+<p>Cascade will also remove related PlayerCompletesTask records.</p>
+<form id="deletePlayer">
+    PID: <input type="number" id="deletePlayerPid" placeholder="Enter Player PID" required> <br><br>
+    <button type="submit">Delete Player</button>
+</form>
+<div id="deletePlayerResultMsg"></div>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== SELECTION (NPC) ===== -->
+<h2>Search NPC (Selection)</h2>
+<p>Add conditions using AND/OR to search NPCs. Fields: name, location, favorability, dialogue_context.</p>
+<div id="npcConditions">
+    <div class="condition-row">
+        <select class="npcField">
+            <option value="name">name</option>
+            <option value="location">location</option>
+            <option value="favorability">favorability</option>
+            <option value="dialogue_context">dialogue_context</option>
+        </select>
+        <select class="npcOperator">
+            <option value="=">=</option>
+            <option value="!=">!=</option>
+            <option value="<">&lt;</option>
+            <option value="<=">&lt;=</option>
+            <option value=">">&gt;</option>
+            <option value=">=">&gt;=</option>
+            <option value="LIKE">LIKE</option>
+        </select>
+        <input type="text" class="npcValue" placeholder="Value">
+    </div>
+</div>
+<button id="addNpcConditionAnd">+ AND</button>
+<button id="addNpcConditionOr">+ OR</button>
+<br><br>
+<button id="searchNpc">Search NPC</button>
+<div id="npcResultMsg"></div>
+<table id="npcResultTable" border="1" style="display:none;">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== PROJECTION (ITEM) ===== -->
+<h2>View Items (Projection)</h2>
+<p>Select which attributes to view and their display order (drag or check in order):</p>
+<div id="itemColumns">
+    <label><input type="checkbox" class="itemCol" value="name" checked> name</label><br>
+    <label><input type="checkbox" class="itemCol" value="item_count"> item_count</label><br>
+    <label><input type="checkbox" class="itemCol" value="item_type"> item_type</label><br>
+    <label><input type="checkbox" class="itemCol" value="usage"> usage</label><br>
+</div>
+<br>
+<button id="projectItems">View Selected Columns</button>
+<div id="itemResultMsg"></div>
+<table id="itemResultTable" border="1" style="display:none;">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== PROJECTION (SHOP) ===== -->
+<h2>View Shops (Projection)</h2>
+<p>Select which attributes to view and their display order (drag or check in order):</p>
+<div id="shopColumns">
+    <label><input type="checkbox" class="shopCol" value="sid" checked> sid</label><br>
+    <label><input type="checkbox" class="shopCol" value="location"> location</label><br>
+    <label><input type="checkbox" class="shopCol" value="shop_name"> shop_name</label><br>
+    <label><input type="checkbox" class="shopCol" value="storage"> storage</label><br>
+</div>
+<br>
+<button id="projectShops">View Selected Columns</button>
+<div id="shopResultMsg"></div>
+<table id="shopResultTable" border="1" style="display:none;">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== PROJECTION (TREASURE) ===== -->
+<h2>View Treasures (Projection)</h2>
+<p>Select which attributes to view and their display order (check in the order you want them to appear):</p>
+<div id="treasureColumns">
+    <label><input type="checkbox" class="treasureCol" value="location" checked> location</label><br>
+    <label><input type="checkbox" class="treasureCol" value="rarity"> rarity</label><br>
+    <label><input type="checkbox" class="treasureCol" value="refresh_time"> refresh_time</label><br>
+    <label><input type="checkbox" class="treasureCol" value="required_key"> required_key</label><br>
+</div>
+<br>
+<button id="projectTreasures">View Selected Columns</button>
+<div id="treasureResultMsg"></div>
+<table id="treasureResultTable" border="1" style="display:none;">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== JOIN (TASK) ===== -->
+<h2>Tasks with Details (Join)</h2>
+<p>Joins Task with MainTask and SideQuest. Filter by minimum difficulty:</p>
+<label>Min Difficulty: <input type="number" id="joinMinDifficulty" placeholder="0" value="0"></label>
+<br><br>
+<button id="joinTasks">Show Tasks</button>
+<div id="joinResultMsg"></div>
+<table id="joinResultTable" border="1" style="display:none;">
+    <thead>
+        <tr>
+            <th>TID</th><th>Summary</th><th>Difficulty</th><th>Prereq Level</th>
+            <th>Story Dialogue</th><th>Time Limit</th><th>Type</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== AGGREGATION GROUP BY (SAVEPOINT) ===== -->
+<h2>SavePoint Stats by Date (Aggregation GROUP BY)</h2>
+<button id="savepointStats">Show Stats</button>
+<div id="savepointStatsMsg"></div>
+<table id="savepointStatsTable" border="1" style="display:none;">
+    <thead>
+        <tr><th>Save Date</th><th>Count</th><th>Avg Saves</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== AGGREGATION HAVING (ENEMY) ===== -->
+<h2>Enemy Avg Level by Location (Aggregation HAVING)</h2>
+<p>Show locations where the average enemy level is at least:</p>
+<label>Min Avg Level: <input type="number" id="havingMinAvg" placeholder="0" value="0"></label>
+<br><br>
+<button id="enemyHaving">Show Results</button>
+<div id="havingResultMsg"></div>
+<table id="havingResultTable" border="1" style="display:none;">
+    <thead>
+        <tr><th>Location</th><th>Enemy Count</th><th>Avg Level</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== NESTED AGGREGATION (BOSS ENEMY) ===== -->
+<h2>Boss Stages Above Average Difficulty (Nested Aggregation)</h2>
+<p>Find stages where average boss difficulty is above the overall average.</p>
+<button id="nestedAgg">Show Results</button>
+<div id="nestedAggMsg"></div>
+<table id="nestedAggTable" border="1" style="display:none;">
+    <thead>
+        <tr><th>Stage</th><th>Avg Difficulty</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<br><hr><br> <!-- ========================================================================= -->
+
+<!-- ===== DIVISION ===== -->
+<h2>Players Who Completed All Tasks (Division)</h2>
+<p>Find players who have completed every task in the database.</p>
+<button id="division">Find Players</button>
+<div id="divisionMsg"></div>
+<table id="divisionTable" border="1" style="display:none;">
+    <thead>
+        <tr><th>PID</th><th>Name</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+    <!-- ===================================================================================== -->
+    <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
+    <script src="scripts.js"></script>
+</body>
+</html>
